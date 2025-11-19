@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Login | Hospital Complaint System</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <!-- <nav>
+        <div class="logo">
+            <h2 style="margin:0;">Hospital Complaint System</h2>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="new-complaint.html">Register Complaint</a>
+            <a href="check-status.html">Check Status</a>
+            <a href="admin-login.html" class="active">Admin Login</a>
+            <a href="help.html">Help</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav> -->
+
+    
+<!-- new addition----------------------------------------------------------------- -->
+    <nav>
+    <div class="logo">
+        <h2>Hospital Complaint System</h2>
+    </div>
+
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+
+    <div class="nav-links" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="new-complaint.html">Register Complaint</a>
+        <a href="check-status.html">Check Status</a>
+        <a href="admin-login.html">Admin Login</a>
+        <a href="help.html">Help</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<!-- new addition------------------------------------------------------------------ -->
+
+    <div class="container">
+        <h1>Admin Login</h1>
+
+        <form id="adminLoginForm">
+
+            <label>Admin Email</label>
+            <input type="email" id="adminEmail" required placeholder="Enter admin email">
+
+            <label>Password</label>
+            <input type="password" id="adminPassword" required placeholder="Enter password">
+
+            <button type="submit" class="btn">Login</button>
+
+            <p id="loginMessage" style="margin-top:10px;"></p>
+        </form>
+    </div>
+
+    <footer>
+        Developed by <b>Faraz Malik</b> @ Hospital Complaint Management System © 2025
+    </footer>
+
+    <!-- Firebase JS -->
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+
+    <!-- <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script> -->
+    <!-- <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js"></script> -->
+
+    <!-- Firebase Config -->
+    <script src="firebase-config.js"></script>
+
+    <script>
+        const db = firebase.database();
+
+        document.getElementById("adminLoginForm").addEventListener("submit", function(e){
+            e.preventDefault();
+
+            const email = document.getElementById("adminEmail").value;
+            const pwd = document.getElementById("adminPassword").value;
+            const msg = document.getElementById("loginMessage");
+            msg.style.color = "black";
+            msg.innerText = "Processing...";
+
+            db.ref("admin").once("value").then(snapshot => {
+                if (!snapshot.exists()) {
+                    msg.style.color = "red";
+                    msg.innerText = "Admin credentials not found!";
+                    return;
+                }
+
+                const adminData = snapshot.val();
+
+                if (email === adminData.email && pwd === adminData.password) {
+                    msg.style.color = "green";
+                    msg.innerText = "Login successful! Redirecting...";
+
+                    // Save session
+                    localStorage.setItem("adminLoggedIn", "true");
+
+                    setTimeout(() => {
+                        window.location.href = "admin-dashboard.html";
+                    }, 1000);
+
+                } else {
+                    msg.style.color = "red";
+                    msg.innerText = "Invalid email or password!";
+                }
+
+            }).catch(err => {
+                msg.style.color = "red";
+                msg.innerText = "Error: " + err;
+            });
+        });
+    </script>
+    <script src="app.js"></script>
+
+    
+<!-- new addition----------------------------------------------------------- -->
+    <script>
+function toggleMenu() {
+    document.getElementById("mobileMenu").classList.toggle("show");
+}
+</script>
+
+<!-- new addition ---------------------------------------------------------- -->
+</body>
+</html>

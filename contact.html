@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact | Hospital Complaint System</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .contact-wrapper {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border-left: 5px solid #0d3b66;
+        }
+
+        .contact-info {
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .contact-info h3 {
+            color: #0d3b66;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .feedback-success {
+            display: none;
+            background: #e7ffe7;
+            padding: 10px;
+            border-left: 4px solid #28a745;
+            margin-top: 15px;
+            border-radius: 4px;
+            color: #155724;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <!-- <nav>
+        <div class="logo">
+            <h2 style="margin:0;">Hospital Complaint System</h2>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="new-complaint.html">Register Complaint</a>
+            <a href="check-status.html">Check Status</a>
+            <a href="help.html">Help</a>
+            <a href="contact.html" class="active">Contact</a>
+            <a href="admin-login.html">Admin Login</a>
+        </div>
+    </nav> -->
+
+    
+<!-- new addition----------------------------------------------------------------- -->
+    <nav>
+    <div class="logo">
+        <h2>Hospital Complaint System</h2>
+    </div>
+
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+
+    <div class="nav-links" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="new-complaint.html">Register Complaint</a>
+        <a href="check-status.html">Check Status</a>
+        <a href="admin-login.html">Admin Login</a>
+        <a href="help.html">Help</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<!-- new addition------------------------------------------------------------------ -->
+
+    <div class="container">
+        <h1>Contact & Feedback</h1>
+        <p>If you have general questions, suggestions, or need help, feel free to contact us using the information below or send a message through the form.</p>
+
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>📞 Hospital Complaints Office</h3>
+                <p><strong>Phone:</strong> +92 315 9515703</p>
+                <p><strong>Email:</strong> fm5962824@gmail.com</p>
+                <p><strong>Office Hours:</strong> Monday – Saturday, 9:00 AM to 5:00 PM</p>
+            </div>
+
+            <hr>
+
+            <h2 style="margin-top:20px; color:#0d3b66;">Send Us a Message</h2>
+
+            <form id="contactForm">
+                <div class="form-group">
+                    <label>Your Name:</label>
+                    <input type="text" id="contactName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Email:</label>
+                    <input type="email" id="contactEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Message:</label>
+                    <textarea id="contactMessage" rows="4" required></textarea>
+                </div>
+
+                <button type="submit">Send Message</button>
+            </form>
+
+            <div id="feedbackSuccess" class="feedback-success">
+                ✔ Message sent successfully! Our team will contact you soon.
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Hospital Complaint Management System @ Developed by <b>Faraz Malik</b>
+    </footer>
+
+    <!-- SIMPLE JS (No Backend Needed) -->
+    <script>
+        const contactForm = document.getElementById('contactForm');
+        const feedbackMsg = document.getElementById('feedbackSuccess');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Show success (This is a frontend-only form, no backend)
+            feedbackMsg.style.display = "block";
+
+            // Clear fields
+            contactForm.reset();
+        });
+    </script>
+
+    
+<!-- new addition----------------------------------------------------------- -->
+    <script>
+function toggleMenu() {
+    document.getElementById("mobileMenu").classList.toggle("show");
+}
+</script>
+
+<!-- new addition ---------------------------------------------------------- -->
+
+</body>
+</html>

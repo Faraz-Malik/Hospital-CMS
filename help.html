@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Instructions | Hospital Complaint System</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .help-section {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border-left: 5px solid #0d3b66;
+        }
+
+        .help-section h2 {
+            color: #0d3b66;
+            margin-bottom: 10px;
+        }
+
+        .instruction-list {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .note-box {
+            background: #f1f7ff;
+            padding: 15px;
+            border-left: 4px solid #0d6efd;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <!-- <nav>
+        <div class="logo">
+            <h2 style="margin:0;">Hospital Complaint System</h2>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="new-complaint.html">Register Complaint</a>
+            <a href="check-status.html">Check Status</a>
+            <a href="help.html" class="active">Help</a>
+            <a href="contact.html">Contact</a>
+            <a href="admin-login.html">Admin Login</a>
+        </div>
+    </nav> -->
+
+    
+<!-- new addition----------------------------------------------------------------- -->
+    <nav>
+    <div class="logo">
+        <h2>Hospital Complaint System</h2>
+    </div>
+
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+
+    <div class="nav-links" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="new-complaint.html">Register Complaint</a>
+        <a href="check-status.html">Check Status</a>
+        <a href="admin-login.html">Admin Login</a>
+        <a href="help.html">Help</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<!-- new addition------------------------------------------------------------------ -->
+
+    <div class="container">
+        <h1>How to Use the Hospital Complaint System</h1>
+        <p>This guide will help patients and administrators understand how to use the portal effectively.</p>
+
+        <!-- SECTION 1 -->
+        <div class="help-section">
+            <h2>✔ For Patients — Submitting a Complaint</h2>
+            <ul class="instruction-list">
+                <li>Go to the "Register Complaint" page.</li>
+                <li>Fill in your Name, Email, Complaint Category, and Details of the issue.</li>
+                <li>Click <b>Submit</b>.</li>
+                <li>You will receive a unique <b>Complaint ID</b> (e.g., CMP-20250101-1234).</li>
+                <li>Save this ID — you will use it to check your complaint's status.</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="help-section">
+            <h2>✔ Checking Complaint Status</h2>
+            <ul class="instruction-list">
+                <li>Go to the "Check Status" page.</li>
+                <li>Enter your Complaint ID.</li>
+                <li>You will see:
+                    <ul>
+                        <li>Status (Pending / Assigned / In Progress / Resolved)</li>
+                        <li>Assigned Staff Role (e.g., Nurse, MS, Technician)</li>
+                        <li>Response from Admin</li>
+                        <li>Full Complaint Details</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="help-section">
+            <h2>✔ Complaint Status Meaning</h2>
+            <ul class="instruction-list">
+                <li><b>Pending:</b> Your complaint has been received and is awaiting review.</li>
+                <li><b>Assigned:</b> Complaint has been assigned to a relevant hospital department.</li>
+                <li><b>In Progress:</b> The assigned staff is working on resolving your issue.</li>
+                <li><b>Resolved:</b> The complaint has been closed and a response has been provided.</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="help-section">
+            <h2>✔ For Admin — Managing Complaints</h2>
+            <ul class="instruction-list">
+                <li>Login using Admin Login page.</li>
+                <li>Open the Admin Dashboard to view all complaints.</li>
+                <li>Admins can:
+                    <ul>
+                        <li>Update Status</li>
+                        <li>Assign Complaint to Nurse / MS / Technician / Cleaner</li>
+                        <li>Add Feedback / Response</li>
+                        <li>Delete or Close complaint</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- NOTE -->
+        <div class="note-box">
+            <b>Note:</b> Your data remains private and is only accessible to authorized hospital staff.
+        </div>
+
+    </div>
+
+    <footer>
+        © 2025 Hospital Complaint Management System @ Developed by <b>Faraz Malik</b>
+    </footer>
+
+    
+<!-- new addition----------------------------------------------------------- -->
+    <script>
+function toggleMenu() {
+    document.getElementById("mobileMenu").classList.toggle("show");
+}
+</script>
+
+<!-- new addition ---------------------------------------------------------- -->
+
+</body>
+</html>

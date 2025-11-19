@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Check Complaint Status | Hospital Complaint System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+
+    <!-- <nav>
+        <div class="logo">
+            <h2 style="margin:0;">Hospital Complaint System</h2>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="new-complaint.html">Register Complaint</a>
+            <a href="check-status.html" class="active">Check Status</a>
+            <a href="admin-login.html">Admin Login</a>
+            <a href="help.html">Help</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav> -->
+
+
+<!-- new addition----------------------------------------------------------------- -->
+    <nav>
+    <div class="logo">
+        <h2>Hospital Complaint System</h2>
+    </div>
+
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+
+    <div class="nav-links" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="new-complaint.html">Register Complaint</a>
+        <a href="check-status.html">Check Status</a>
+        <a href="admin-login.html">Admin Login</a>
+        <a href="help.html">Help</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<!-- new addition------------------------------------------------------------------ -->
+
+    <div class="container">
+        <h1>Check Complaint Status</h1>
+
+        <form id="statusForm">
+            <label>Enter Your Complaint ID</label>
+            <input type="text" id="complaintID" required placeholder="Example: C-1731938473123">
+            <button type="submit" class="btn">Check Status</button>
+        </form>
+
+        <div id="statusResult" style="margin-top:30px;"></div>
+    </div>
+
+    <footer>
+        Developed by <b>Faraz Malik</b> @ Hospital Complaint Management System © 2025
+    </footer>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+    <!-- Firebase Config -->
+    <script src="firebase-config.js"></script>
+
+    <script>
+        const db = firebase.database();
+
+        document.getElementById("statusForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const id = document.getElementById("complaintID").value.trim();
+
+            const resultBox = document.getElementById("statusResult");
+            resultBox.innerHTML = "<p>Loading...</p>";
+
+            db.ref("complaints/" + id).once("value")
+            .then(snapshot => {
+                if (!snapshot.exists()) {
+                    resultBox.innerHTML = "<p style='color:red; font-weight:bold;'>❌ No complaint found with this ID.</p>";
+                    return;
+                }
+
+                const c = snapshot.val();
+
+                resultBox.innerHTML = `
+                <h2>Complaint Details</h2>
+
+                <div class="card" style="padding:20px; background:#fff; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);">
+
+                    <p><b>Complaint ID:</b> ${c.id}</p>
+                    <p><b>Name:</b> ${c.patientName}</p>
+                    <p><b>Email:</b> ${c.patientEmail}</p>
+                    <p><b>Mobile:</b> ${c.patientMobile}</p>
+
+                    <p><b>Category:</b> ${c.category}</p>
+                    <p><b>Description:</b> ${c.description}</p>
+
+                    <p><b>Date Submitted:</b> ${c.createdAt}</p>
+
+                    <hr>
+
+                    <p><b>Status:</b> ${c.status}</p>
+                    <p><b>Assigned To:</b> ${c.assignedRole ? c.assignedRole : "<i>Not Assigned</i>"}</p>
+
+                    <p><b>Admin Response:</b><br>
+                        ${c.response ? c.response : "<i>No response yet</i>"}
+                    </p>
+                </div>
+                `;
+            })
+            .catch(err => {
+                resultBox.innerHTML = "<p style='color:red;'>Error: " + err + "</p>";
+            });
+        });
+    </script>
+
+    
+<!-- new addition----------------------------------------------------------- -->
+    <script>
+function toggleMenu() {
+    document.getElementById("mobileMenu").classList.toggle("show");
+}
+</script>
+
+<!-- new addition ---------------------------------------------------------- -->
+
+</body>
+</html>
